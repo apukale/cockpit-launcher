@@ -39,11 +39,11 @@ What 5.0 has:
 
 ## Features
 
-Shots below are from the MuMu "Car HU" emulator at 1280×720. The Settings → Look & Layout and Settings → Radio shots were taken on 4.6 and 4.9, before the sidebar was reordered in 5.0.
+Shots below are from the MuMu "Car HU" emulator at 1280×720. The Settings → Radio shot was taken on 4.9, before the sidebar was reordered in 5.0.
 
 ### Welcome
 
-![Welcome screen: greeting, driver name, Wagon R badge, and Cockpit Launcher by apukale](docs/screenshots/welcome.png)
+![Welcome screen: greeting, Rohit Sharma, M760E XDRIVE badge, and Cockpit Launcher by apukale](docs/screenshots/welcome.png)
 
 The welcome screen greets the driver by name, shows the car badge, and credits the launcher: **Cockpit Launcher · by apukale**. Tap anywhere to continue, or it closes on its own after a moment. The welcome screen can be turned off in Settings → Look & Layout. The driver name and car name are set there too.
 
