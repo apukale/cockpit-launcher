@@ -1,0 +1,16 @@
+.gradle/
+build/
+app/build/
+local.properties
+keystore.properties
+keystore.jks
+*.jks
+*.keystore
+KEYSTORE-INFO.txt
+*.apk
+*-backup/
+v4-mockup/
+v4-render/
+.idea/
+*.iml
+.DS_Store

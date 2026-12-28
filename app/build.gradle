@@ -1,0 +1,55 @@
+plugins { id 'com.android.application' }
+
+def localProps = new Properties()
+def lpFile = rootProject.file('local.properties')
+if (lpFile.exists()) lpFile.withInputStream { localProps.load(it) }
+
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+
+android {
+    namespace 'com.wagonr.carlauncher'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.wagonr.carlauncher"
+        minSdk 26
+        targetSdk 33
+        versionCode 14
+        versionName "5.0"
+        buildConfigField "String", "OPENWEATHERMAP_API_KEY", "\"" + (localProps.getProperty('OPENWEATHERMAP_API_KEY') ?: '').trim() + "\""
+    }
+
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile rootProject.file(ksProps.getProperty('storeFile', 'keystore.jks'))
+                storePassword ksProps.getProperty('storePassword')
+                keyAlias ksProps.getProperty('keyAlias')
+                keyPassword ksProps.getProperty('keyPassword')
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+        debug {
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint { abortOnError false }
+}
